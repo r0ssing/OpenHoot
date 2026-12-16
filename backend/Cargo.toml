@@ -1,0 +1,22 @@
+[package]
+name = "openhoot"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[dependencies]
+axum = { version = "0.8", features = ["ws"] }
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tower-http = { version = "0.6", features = ["fs", "trace", "set-header"] }
+uuid = { version = "1", features = ["v4"] }
+ts-rs = { version = "11", features = ["serde-compat", "no-serde-warnings"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["test-util"] }
+jsonschema = { version = "0.33", default-features = false }
+tokio-tungstenite = "0.29"
+futures-util = { version = "0.3", features = ["sink"] }

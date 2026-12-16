@@ -1,0 +1,15 @@
+/target/
+/frontend/node_modules/
+/frontend/dist/
+/frontend/public/mascot.png
+*.tsbuildinfo
+/frontend/test-results/
+/frontend/playwright-report/
+*.oci.tar
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx

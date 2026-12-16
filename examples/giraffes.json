@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "title": "The Wonderful World of Giraffes",
+  "description": "A little curiosity. A lot of neck.",
+  "questions": [
+    {
+      "question": "How long is a giraffe's tongue?",
+      "timeLimit": 20,
+      "points": 1000,
+      "answers": ["10 cm", "25 cm", "50 cm", "100 cm"],
+      "correctAnswer": 2
+    },
+    {
+      "question": "Why do giraffes have long eyelashes?",
+      "timeLimit": 20,
+      "points": 1000,
+      "answers": ["To protect their eyes from thorns", "To attract mates", "To improve night vision", "To keep their eyes warm"],
+      "correctAnswer": 0
+    },
+    {
+      "question": "How many neck vertebrae does a giraffe have?",
+      "timeLimit": 15,
+      "points": 1000,
+      "answers": ["7 — just like us!", "14", "21", "42"],
+      "correctAnswer": 0
+    }
+  ]
+}

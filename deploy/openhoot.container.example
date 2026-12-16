@@ -1,0 +1,32 @@
+# Review and install as your deployment user in ~/.config/containers/systemd/openhoot.container.
+# Replace both placeholders. Keep this template in the infrastructure repository for deployment.
+[Unit]
+Description=OpenHoot live quiz laboratory
+Wants=network-online.target
+After=network-online.target
+
+[Container]
+Image=ghcr.io/r0ssing/openhoot@sha256:REPLACE_WITH_REVIEWED_DIGEST
+ContainerName=openhoot
+PublishPort=127.0.0.1:8090:8080
+Environment=PUBLIC_ORIGIN=https://REPLACE_WITH_APPROVED_HOSTNAME
+Environment=RUST_LOG=openhoot=info,tower_http=info
+ReadOnly=true
+NoNewPrivileges=true
+DropCapability=all
+HealthCmd=/usr/bin/curl --fail --silent http://127.0.0.1:8080/health/ready
+HealthInterval=30s
+HealthTimeout=3s
+HealthRetries=3
+HealthStartPeriod=5s
+HealthOnFailure=kill
+PodmanArgs=--pids-limit=128 --memory=512m --cpus=2
+
+[Service]
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=180
+TimeoutStopSec=20
+
+[Install]
+WantedBy=default.target
