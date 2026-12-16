@@ -23,6 +23,16 @@ For frontend hot reload, run `cargo run -p openhoot` and, in a second terminal, 
 
 ## Container
 
+Run the published image (Docker or Podman; AMD64 and ARM64):
+
+```sh
+podman run --rm --name openhoot -p 127.0.0.1:8080:8080 \
+  --read-only --cap-drop=all --security-opt=no-new-privileges \
+  ghcr.io/r0ssing/openhoot:1.0.0
+```
+
+Or build from source:
+
 ```sh
 podman build --format docker -f Containerfile -t localhost/openhoot:dev .
 podman run --rm --name openhoot -p 127.0.0.1:8080:8080 \
